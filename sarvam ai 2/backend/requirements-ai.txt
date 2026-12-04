@@ -1,0 +1,41 @@
+# AI / ML dependencies for Phase 1 Part B (Python 3.11 / Windows)
+#
+# IMPORTANT: Install PyTorch + torchaudio FIRST using the matching CPU or CUDA index URL
+# so pip does not pull an incompatible wheel or override your CUDA build:
+#
+#   CPU-only:
+#     pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+#
+#   NVIDIA CUDA 12.1 (example; match your installed NVIDIA driver / CUDA toolkit):
+#     pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+#
+#   NVIDIA CUDA 12.4:
+#     pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+#
+# Then install the remaining AI packages:
+#   pip install -r backend/requirements-ai.txt
+
+# Speech-to-Text (Whisper via CTranslate2)
+faster-whisper>=1.1.0
+
+# Translation (IndicTrans2 + Hugging Face)
+transformers>=4.46.0
+sentencepiece>=0.2.0
+accelerate>=1.0.0
+# Note: On native Windows, IndicTransToolkit may require Microsoft Visual C++ Build Tools
+# or installation from GitHub source:
+#   pip install git+https://github.com/VarunGumma/IndicTransToolkit.git
+IndicTransToolkit
+
+# Default PoC Text-to-Speech (network-based neural voices)
+edge-tts>=7.0.0
+
+# ---------------------------------------------------------------------------
+# Optional TTS Providers (install only if switching TTS_PROVIDER)
+# ---------------------------------------------------------------------------
+# Indic Parler-TTS (GPU recommended):
+#   pip install git+https://github.com/huggingface/parler-tts.git
+#
+# Coqui XTTS-v2 (WARNING: NON-COMMERCIAL CPML weights license; verify before any commercial use;
+# may pin older transformers/numpy versions - install in a clean test env or check conflicts):
+#   coqui-tts>=0.24.0

@@ -1,0 +1,53 @@
+# Python virtual environments & caches
+venv/
+.venv/
+backend/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Runtime storage & local databases (keep directory structure via .gitkeep)
+backend/storage/**
+!backend/storage/**/
+!backend/storage/**/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# AI model caches & weights
+.cache/
+huggingface/
+models/
+model_cache/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+
+# Logs & OS artifacts
+*.log
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini

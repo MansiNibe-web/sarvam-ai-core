@@ -1,0 +1,118 @@
+{
+  "language": "mr",
+  "detected_language": "mr",
+  "model_size": "small",
+  "device": "cpu",
+  "compute_type": "int8",
+  "elapsed_sec": 205.985,
+  "segments": [
+    {
+      "segment_id": 1,
+      "start": 0.0,
+      "end": 2.0,
+      "text": "me lahi aaj bollat spaije"
+    },
+    {
+      "segment_id": 2,
+      "start": 2.0,
+      "end": 4.0,
+      "text": "asat samku naka"
+    },
+    {
+      "segment_id": 3,
+      "start": 4.0,
+      "end": 6.0,
+      "text": "shishthai karnara"
+    },
+    {
+      "segment_id": 4,
+      "start": 6.0,
+      "end": 8.0,
+      "text": "pati ca sambhashan chatur"
+    },
+    {
+      "segment_id": 5,
+      "start": 8.0,
+      "end": 10.0,
+      "text": "mani tumi me lahi changalat zanata"
+    },
+    {
+      "segment_id": 6,
+      "start": 10.0,
+      "end": 12.0,
+      "text": "pan me kasli hi shishthai aaj karnar nahi"
+    },
+    {
+      "segment_id": 7,
+      "start": 12.0,
+      "end": 14.0,
+      "text": "kasli hi chatur samarthan"
+    },
+    {
+      "segment_id": 8,
+      "start": 14.0,
+      "end": 16.0,
+      "text": "me mulis denar nahi"
+    },
+    {
+      "segment_id": 9,
+      "start": 16.0,
+      "end": 18.0,
+      "text": "magmi bollnara hai"
+    },
+    {
+      "segment_id": 10,
+      "start": 18.0,
+      "end": 20.0,
+      "text": "tari ka, kasse ani kasha saath hi"
+    },
+    {
+      "segment_id": 11,
+      "start": 20.0,
+      "end": 22.0,
+      "text": "maji gita"
+    },
+    {
+      "segment_id": 12,
+      "start": 22.0,
+      "end": 24.0,
+      "text": "yugaan yuga tumi aiklit"
+    },
+    {
+      "segment_id": 13,
+      "start": 24.0,
+      "end": 26.0,
+      "text": "varshanu varshu"
+    },
+    {
+      "segment_id": 14,
+      "start": 26.0,
+      "end": 28.0,
+      "text": "maji udhau gita bhyaslit"
+    },
+    {
+      "segment_id": 15,
+      "start": 28.0,
+      "end": 34.0,
+      "text": "माजा जीवना की मुन एक रुशन गीता है, ती माला क一點 lathari साँगाए जी आगे"
+    },
+    {
+      "segment_id": 16,
+      "start": 34.0,
+      "end": 40.0,
+      "text": "क हुनल दी का सरवनाद कधी तडी साँगाए घी मातर कूनी ज्द्यानी गेतले लगाए"
+    },
+    {
+      "segment_id": 17,
+      "start": 40.0,
+      "end": 48.0,
+      "text": "तु नाअ था स्मु नाअ तो आसा काल कडीज जाला नाही, जो उगा भी न जागे होनार आही"
+    },
+    {
+      "segment_id": 18,
+      "start": 48.0,
+      "end": 52.0,
+      "text": "असमी माजा प्रीय सखा अर्जूनाला गितेत मनालो"
+    }
+  ]
+}
