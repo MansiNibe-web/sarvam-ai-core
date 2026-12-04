@@ -78,7 +78,10 @@ class FasterWhisperTranscriber(Transcriber):
         device = self.settings.resolve_device()
         compute_type = _resolve_compute_type(self.settings.WHISPER_COMPUTE_TYPE, device)
         model_size = self.settings.WHISPER_MODEL_SIZE
-        forced_lang = language or "mr"
+        forced_lang = (language or "").strip() or "mr"
+        beam_size = max(1, int(self.settings.WHISPER_BEAM_SIZE))
+        vad_filter = bool(self.settings.WHISPER_VAD_FILTER)
+        condition_on_previous_text = bool(self.settings.WHISPER_CONDITION_ON_PREVIOUS_TEXT)
 
         start_ts = time.perf_counter()
         model = _get_whisper_model(model_size=model_size, device=device, compute_type=compute_type)
@@ -88,9 +91,9 @@ class FasterWhisperTranscriber(Transcriber):
                 str(audio_path),
                 language=forced_lang,
                 task="transcribe",
-                vad_filter=True,
-                beam_size=5,
-                condition_on_previous_text=False,
+                vad_filter=vad_filter,
+                beam_size=beam_size,
+                condition_on_previous_text=condition_on_previous_text,
             )
             raw_segments = [
                 Segment(
@@ -120,6 +123,9 @@ class FasterWhisperTranscriber(Transcriber):
                     "model": f"faster-whisper/{model_size}",
                     "device": device,
                     "compute_type": compute_type,
+                    "beam_size": beam_size,
+                    "vad_filter": vad_filter,
+                    "condition_on_previous_text": condition_on_previous_text,
                 },
             )
 
@@ -130,6 +136,9 @@ class FasterWhisperTranscriber(Transcriber):
             extra={
                 "duration_ms": duration_ms,
                 "model": f"faster-whisper/{model_size}",
+                "beam_size": beam_size,
+                "vad_filter": vad_filter,
+                "condition_on_previous_text": condition_on_previous_text,
             },
         )
         return processed

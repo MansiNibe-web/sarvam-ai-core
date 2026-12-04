@@ -1,6 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -39,8 +40,52 @@ class Settings(BaseSettings):
     FFPROBE_PATH: str = "ffprobe"
 
     DEVICE: str = "auto"
+    TRANSCRIPTION_PRIMARY: str = "indicconformer"
+    TRANSCRIPTION_FALLBACK: str = "whisper"
+    ENABLE_TRANSCRIPTION_FALLBACK: bool = True
+    INDICCONFORMER_MODEL_ID: str = "ai4bharat/indic-conformer-600m-multilingual"
+    INDICCONFORMER_DECODING: str = "ctc"
+    INDICCONFORMER_MAX_CHUNK_SEC: float = Field(default=20.0, gt=0.0)
+    INDICCONFORMER_VAD_MIN_SPEECH_MS: int = Field(default=250, ge=0)
+    INDICCONFORMER_VAD_MIN_SILENCE_MS: int = Field(default=500, ge=0)
+    INDICCONFORMER_VAD_SPEECH_PAD_MS: int = Field(default=200, ge=0)
+    FORCE_RETRANSCRIBE: bool = False
+
     WHISPER_MODEL_SIZE: str = "large-v3-turbo"
     WHISPER_COMPUTE_TYPE: str = "auto"
+    WHISPER_BEAM_SIZE: int = Field(default=5, ge=1)
+    WHISPER_VAD_FILTER: bool = True
+    WHISPER_CONDITION_ON_PREVIOUS_TEXT: bool = False
+
+    @field_validator("TRANSCRIPTION_PRIMARY")
+    @classmethod
+    def _validate_transcription_primary(cls, value: str) -> str:
+        normalized = value.strip().lower()
+        if normalized not in {"indicconformer", "whisper"}:
+            raise ValueError(
+                f"Unsupported TRANSCRIPTION_PRIMARY '{value}'. Expected 'indicconformer' or 'whisper'."
+            )
+        return normalized
+
+    @field_validator("TRANSCRIPTION_FALLBACK")
+    @classmethod
+    def _validate_transcription_fallback(cls, value: str) -> str:
+        normalized = value.strip().lower()
+        if normalized not in {"whisper", "none"}:
+            raise ValueError(
+                f"Unsupported TRANSCRIPTION_FALLBACK '{value}'. Expected 'whisper' or 'none'."
+            )
+        return normalized
+
+    @field_validator("INDICCONFORMER_DECODING")
+    @classmethod
+    def _validate_indicconformer_decoding(cls, value: str) -> str:
+        normalized = value.strip().lower()
+        if normalized not in {"ctc", "rnnt"}:
+            raise ValueError(
+                f"Unsupported INDICCONFORMER_DECODING '{value}'. Expected 'ctc' or 'rnnt'."
+            )
+        return normalized
 
     TRANSLATION_PROVIDER: str = "indictrans2"
     TRANSLATION_DEVICE: str = "auto"

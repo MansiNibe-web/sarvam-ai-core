@@ -15,7 +15,12 @@
 # Then install the remaining AI packages:
 #   pip install -r backend/requirements-ai.txt
 
-# Speech-to-Text (Whisper via CTranslate2)
+# Speech-to-Text (IndicConformer primary + Silero VAD chunking)
+# Uses torch, transformers, soundfile, numpy (from requirements.txt / above) and faster-whisper (for Silero VAD).
+# NOTE: backend/requirements.txt pins transformers==4.40.2 (verified with ai4bharat/indic-conformer-600m-multilingual),
+# while IndicTrans2 below lists transformers>=4.46.0. Do not upgrade/re-pin without verifying both models together.
+
+# Speech-to-Text (Whisper fallback via CTranslate2)
 faster-whisper>=1.1.0
 
 # Translation (IndicTrans2 + Hugging Face)

@@ -1,118 +1,138 @@
 {
+  "provider": "indicconformer",
+  "model": "ai4bharat/indic-conformer-600m-multilingual",
   "language": "mr",
-  "detected_language": "mr",
-  "model_size": "small",
+  "decoding": "ctc",
   "device": "cpu",
-  "compute_type": "int8",
-  "elapsed_sec": 205.985,
+  "num_chunks": 17,
+  "elapsed_sec": 82.886,
+  "segment_count": 18,
   "segments": [
     {
       "segment_id": 1,
-      "start": 0.0,
-      "end": 2.0,
-      "text": "me lahi aaj bollat spaije"
+      "start": 0.248,
+      "end": 1.576,
+      "text": "जून महिना आहे",
+      "warning": null
     },
     {
       "segment_id": 2,
-      "start": 2.0,
-      "end": 4.0,
-      "text": "asat samku naka"
+      "start": 4.248,
+      "end": 17.096,
+      "text": "विल्टचा रोग येऊ नये म्हणून यासाठी तुम्हाला खोट पूर्णपणे धुून काढायच आहे आणि जिथे खोट जमिनीत आहे तिथे अर्धा लिटर एक लिटर",
+      "warning": null
     },
     {
       "segment_id": 3,
-      "start": 4.0,
-      "end": 6.0,
-      "text": "shishthai karnara"
+      "start": 17.304,
+      "end": 27.232,
+      "text": "तेच द्रावण गेलं पाहिजे जेणेकरून पिनहल बोरर आणि विल्ट साठी जे सिॅटोसिटिस येतं ते नाही आलं पाहिजे यासाठी आणि",
+      "warning": null
     },
     {
       "segment_id": 4,
-      "start": 6.0,
-      "end": 8.0,
-      "text": "pati ca sambhashan chatur"
+      "start": 27.232,
+      "end": 35.848,
+      "text": "तुमची जी जी झाडं मरतील तिथे मका लावायचा आहे मका लावायचा आहे जितका जास्त लावू शकता तितका लावा",
+      "warning": null
     },
     {
       "segment_id": 5,
-      "start": 8.0,
-      "end": 10.0,
-      "text": "mani tumi me lahi changalat zanata"
+      "start": 36.056,
+      "end": 49.768,
+      "text": "तर हे तुम्हाला घ्यायचे आहे त्यात टिल्ट घ्या एक मिली प्रति लिटर इंडेप्थ इंडेप्थ बद्दल पुढे जेव्हा मी कीड नियंत्रणावर बोलेन तेव्हाही सांगेन आत्ताही सांगून देतो इंडेप्थ हे एक असं प्रॉडक्ट आहे",
+      "warning": null
     },
     {
       "segment_id": 6,
-      "start": 10.0,
-      "end": 12.0,
-      "text": "pan me kasli hi shishthai aaj karnar nahi"
+      "start": 51.16,
+      "end": 57.512,
+      "text": "जे फवारणीवेेळी प्रत्येक किडीच्या स्वतःचा बचाव करण्याचा एक स्वभाव असतो",
+      "warning": null
     },
     {
       "segment_id": 7,
-      "start": 12.0,
-      "end": 14.0,
-      "text": "kasli hi chatur samarthan"
+      "start": 58.84,
+      "end": 66.152,
+      "text": "त्याला कळतं की हा काहीतरी फवारतो आहे डोळे असतात त्यांना समजत आपल्यापेक्षा जास्त ते लपून बसतात",
+      "warning": null
     },
     {
       "segment_id": 8,
-      "start": 14.0,
-      "end": 16.0,
-      "text": "me mulis denar nahi"
+      "start": 67.64,
+      "end": 70.12,
+      "text": "आणि जोपर्यंत त्या कीटकाचा",
+      "warning": null
     },
     {
       "segment_id": 9,
-      "start": 16.0,
-      "end": 18.0,
-      "text": "magmi bollnara hai"
+      "start": 71.64,
+      "end": 82.169,
+      "text": "अस संपत नाही तोपर्यंत ते खातही नाहीहे येत नाहीत ते लपून राहतात तुम्ही पाहिलं असेल एखाद्या किटकाला जर हात लावला विशेषतः भुंग्यांना जमिनीवरचे",
+      "warning": null
     },
     {
       "segment_id": 10,
-      "start": 18.0,
-      "end": 20.0,
-      "text": "tari ka, kasse ani kasha saath hi"
+      "start": 82.169,
+      "end": 89.896,
+      "text": "जे भुंगे असतात त्यांना हात लावला तर ते पाय वगैरे आत ओढून जणू काही मी मेलो आहे असं नाटक करतात आणि पडतात",
+      "warning": null
     },
     {
       "segment_id": 11,
-      "start": 20.0,
-      "end": 22.0,
-      "text": "maji gita"
+      "start": 90.264,
+      "end": 95.816,
+      "text": "तुम्ही पाहिलं असेल तसेच हे कीटक खूप हुशारच असतात आपल्या आधी या पृथ्वीवर आले आहेत",
+      "warning": null
     },
     {
       "segment_id": 12,
-      "start": 22.0,
-      "end": 24.0,
-      "text": "yugaan yuga tumi aiklit"
+      "start": 96.92,
+      "end": 109.32,
+      "text": "तर हे कीटक जेव्हा कीटकनाशकाची फवारणी होते तेव्हा लपून बसतात आणि असर संपल्यानंतर ते बाहेर येतात इथे जे इंडेप्थ मी सांगितलं आहे दोन मिली प्रति लिटर प्रमाणे हे",
+      "warning": null
     },
     {
       "segment_id": 13,
-      "start": 24.0,
-      "end": 26.0,
-      "text": "varshanu varshu"
+      "start": 109.592,
+      "end": 122.6,
+      "text": "जेव्हा तुमच्या स्टेम म आत कोणताही मिलीबग असेल किंवा थ्रिप्स असेल किंवा पिनहल बोरर किंवा स्टेम बोरर असेल तर त्याला बाहेर काढण्यासाठी इंडेप्थ काम करेल",
+      "warning": null
     },
     {
       "segment_id": 14,
-      "start": 26.0,
-      "end": 28.0,
-      "text": "maji udhau gita bhyaslit"
+      "start": 123.704,
+      "end": 128.68,
+      "text": "त्याला बाहेर काढण्यासाठी इंडेप्थ काम करेल इंडेप्थ मारणार नाही",
+      "warning": null
     },
     {
       "segment_id": 15,
-      "start": 28.0,
-      "end": 34.0,
-      "text": "माजा जीवना की मुन एक रुशन गीता है, ती माला क一點 lathari साँगाए जी आगे"
+      "start": 130.84,
+      "end": 141.256,
+      "text": "हे फक्त जे त्याच्या सोबत इमामेक्टीन आहे जसा तो कीटक बाहेर येईल तो इमामेक्टीनच्या थेट संपर्कात येईल आणि विष्बाधा होऊन मरेल",
+      "warning": null
     },
     {
       "segment_id": 16,
-      "start": 34.0,
-      "end": 40.0,
-      "text": "क हुनल दी का सरवनाद कधी तडी साँगाए घी मातर कूनी ज्द्यानी गेतले लगाए"
+      "start": 143.192,
+      "end": 148.968,
+      "text": "जेव्हा पानांवर फवारणी करायची असते पानांवर फवारायची आहे",
+      "warning": null
     },
     {
       "segment_id": 17,
-      "start": 40.0,
-      "end": 48.0,
-      "text": "तु नाअ था स्मु नाअ तो आसा काल कडीज जाला नाही, जो उगा भी न जागे होनार आही"
+      "start": 151.8,
+      "end": 162.792,
+      "text": "थ्रिप्स सा तर फवारणी झाल्यानंतर फळांमधील जे काही थ्रिप्स आहेत लगेचच ते थ्रिप्स इकडे तिकडे धावतील",
+      "warning": null
     },
     {
       "segment_id": 18,
-      "start": 48.0,
-      "end": 52.0,
-      "text": "असमी माजा प्रीय सखा अर्जूनाला गितेत मनालो"
+      "start": 163.608,
+      "end": 165.352,
+      "text": "त्यांना अस्वस्थता होते",
+      "warning": null
     }
   ]
 }

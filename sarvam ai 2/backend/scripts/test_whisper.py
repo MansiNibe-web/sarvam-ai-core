@@ -86,7 +86,18 @@ def main() -> int:
     parser.add_argument("--device", default="auto", help="Device: auto | cuda | cpu (default: auto).")
     parser.add_argument("--out", type=Path, default=Path("transcript.json"), help="Output JSON path.")
     parser.add_argument("--ffmpeg-path", default="ffmpeg", help="Path to ffmpeg executable.")
+    parser.add_argument("--beam-size", type=int, default=5, help="Beam search width (default: 5).")
+    parser.add_argument("--no-vad", action="store_true", help="Disable Silero VAD filtering.")
+    parser.add_argument(
+        "--condition-on-previous-text",
+        action="store_true",
+        help="Enable conditioning on previous segment text.",
+    )
     args = parser.parse_args()
+
+    if args.beam_size < 1:
+        print(f"[ERROR] --beam-size must be >= 1 (got {args.beam_size})", file=sys.stderr)
+        return 1
 
     if not args.media_path.exists():
         print(f"[ERROR] Input file does not exist: {args.media_path}", file=sys.stderr)
@@ -128,9 +139,9 @@ def main() -> int:
             str(wav_path),
             language=args.lang,
             task="transcribe",
-            vad_filter=True,
-            beam_size=5,
-            condition_on_previous_text=False,
+            vad_filter=not args.no_vad,
+            beam_size=args.beam_size,
+            condition_on_previous_text=args.condition_on_previous_text,
         )
 
         segments = []
@@ -152,6 +163,9 @@ def main() -> int:
         "model_size": args.model_size,
         "device": device,
         "compute_type": compute_type,
+        "beam_size": args.beam_size,
+        "vad_filter": not args.no_vad,
+        "condition_on_previous_text": args.condition_on_previous_text,
         "elapsed_sec": round(elapsed, 3),
         "segments": segments,
     }
@@ -161,6 +175,10 @@ def main() -> int:
     print("-" * 60)
     print(f"Segments : {len(segments)}")
     print(f"Device   : {device} ({compute_type})")
+    print(
+        f"Decoding : beam_size={args.beam_size}, vad_filter={not args.no_vad}, "
+        f"condition_on_previous_text={args.condition_on_previous_text}"
+    )
     print(f"Elapsed  : {elapsed:.2f}s")
     print(f"Output   : {args.out.resolve()}")
     return 0

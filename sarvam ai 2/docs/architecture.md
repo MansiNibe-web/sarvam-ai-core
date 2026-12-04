@@ -62,7 +62,13 @@ flowchart TD
 
     subgraph Shared Project Prep
         Q --> EA["Extract Source Audio WAV (extracting_audio)"]
-        EA --> TR["Transcribe Source Audio -> transcript.json (transcribing)"]
+        EA --> VAD["Silero VAD Speech Chunking"]
+        VAD --> IC["IndicConformer CTC/RNNT (primary)"]
+        IC --> VAL{"validate_transcript()"}
+        VAL -- valid --> TR["Write transcript.json + transcript_meta.json"]
+        VAL -- invalid or error --> UNLOAD["Unload Primary Model Memory"]
+        UNLOAD --> WH["faster-whisper (optional fallback)"]
+        WH --> TR
     end
 
     TR --> J1["Target Job: Hindi (hi)"]
@@ -85,7 +91,7 @@ flowchart TD
 | --- | --- |
 | `uploads/` | Sanitized UUID-named original uploaded `.mp4` files |
 | `extracted_audio/` | Extracted source `.wav` audio tracks |
-| `transcripts/` | Source `transcript.json` artifacts |
+| `transcripts/` | Source `transcript.json` and `transcript_meta.json` (provider, model, fallback status) artifacts |
 | `translations/` | Per-language `translation_<lang>.json` artifacts |
 | `generated_audio/` | Per-segment synthesized `.wav` files and `dubbed_audio_<lang>.wav` |
 | `outputs/` | Final dubbed `.mp4` files served via project-scoped endpoints |

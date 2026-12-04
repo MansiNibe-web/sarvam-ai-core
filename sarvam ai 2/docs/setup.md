@@ -39,7 +39,16 @@ pip install -r backend\requirements.txt
 Copy-Item backend\.env.example backend\.env
 ```
 
-Review `backend\.env` and adjust `FFMPEG_PATH`, `FFPROBE_PATH`, `CORS_ORIGINS`, `DEVICE`, `TTS_PROVIDER`, or `DATABASE_URL` if needed.
+Review `backend\.env` and adjust `FFMPEG_PATH`, `FFPROBE_PATH`, `CORS_ORIGINS`, `DEVICE`, `TRANSCRIPTION_PRIMARY`, `TRANSCRIPTION_FALLBACK`, `TTS_PROVIDER`, or `DATABASE_URL` if needed.
+
+New transcription configuration keys (all optional; backward-compatible defaults apply if omitted from an existing `.env`):
+- `TRANSCRIPTION_PRIMARY=indicconformer` (`indicconformer` | `whisper`)
+- `TRANSCRIPTION_FALLBACK=whisper` (`whisper` | `none`)
+- `ENABLE_TRANSCRIPTION_FALLBACK=true`
+- `INDICCONFORMER_MODEL_ID=ai4bharat/indic-conformer-600m-multilingual`
+- `INDICCONFORMER_DECODING=ctc` (`ctc` | `rnnt`)
+- `INDICCONFORMER_MAX_CHUNK_SEC=20`
+- `FORCE_RETRANSCRIBE=false`
 
 ---
 
@@ -87,7 +96,8 @@ Models are downloaded lazily on first run and cached under `%USERPROFILE%\.cache
 
 | Component | Model / Repo ID | Approx. Download Size (TO VERIFY) | Notes |
 | --- | --- | --- | --- |
-| Whisper STT | `Systran/faster-whisper-small` (`small`) | ~500 MB (TO VERIFY) | Downloaded automatically by `faster-whisper` |
+| IndicConformer STT *(primary)* | `ai4bharat/indic-conformer-600m-multilingual` | TO VERIFY | Requires `trust_remote_code=True`; cached under `%USERPROFILE%\.cache\huggingface\hub`; uses Silero VAD via `faster-whisper` for chunking |
+| Whisper STT *(fallback / optional primary)* | `Systran/faster-whisper-large-v3-turbo` (`large-v3-turbo`) / `small` | ~500 MB - 1.6 GB (TO VERIFY) | Downloaded automatically by `faster-whisper` |
 | IndicTrans2 (`mr -> en`) | `ai4bharat/indictrans2-indic-en-dist-200M` | ~1.3 GB (TO VERIFY) | Requires `trust_remote_code=True` |
 | IndicTrans2 (`mr -> hi`) | `ai4bharat/indictrans2-indic-indic-dist-200M` | ~1.3 GB (TO VERIFY) | Requires `trust_remote_code=True` |
 | Edge TTS (`edge_tts`) | Remote neural voices | 0 MB local weights | Requires internet access |
@@ -111,8 +121,14 @@ From the `backend\` directory (with `backend\venv` activated):
 ```powershell
 cd backend
 
-# 1. Test Whisper transcription (Marathi)
+# 1. Test IndicConformer transcription (Marathi primary)
+python scripts\test_indicconformer.py path\to\sample_30s.mp4 --lang mr
+
+# 1b. Test Whisper transcription (Marathi fallback)
 python scripts\test_whisper.py path\to\sample_30s.mp4 --lang mr
+
+# 1c. Compare IndicConformer vs Whisper side by side
+python scripts\compare_transcribers.py path\to\sample_30s.mp4 --lang mr
 
 # 2. Test IndicTrans2 translation (Hindi and English)
 python scripts\test_translation.py "नमस्कार, आज आपण नवीन तंत्रज्ञान शिकणार आहोत." --target hi
